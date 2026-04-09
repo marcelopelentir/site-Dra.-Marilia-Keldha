@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Marília Keldha | Nutricionista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #B8966A;
+    --gold-light: #D4B896;
+    --gold-pale: #F5EFE6;
+    --dark: #0F0F0F;
+    --dark-2: #1A1A1A;
+    --dark-3: #2A2421;
+    --off-white: #FAF8F5;
+    --white: #FFFFFF;
+    --text-muted: #7A6F65;
+    --border: rgba(184,150,106,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--off-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(15,15,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,150,106,0.15);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--white); font-weight: 300; }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 10px 26px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(184,150,106,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 90% 20%, rgba(184,150,106,0.05) 0%, transparent 50%);
+  }
+  .hero-grain {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+  .hero-line {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.5;
+    animation: lineGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes lineGlow {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.7; }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 80px 5% 80px 8%;
+    max-width: 780px;
+    animation: heroIn 1.2s ease forwards;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(184,150,106,0.12);
+    border: 1px solid rgba(184,150,106,0.3);
+    padding: 8px 18px;
+    margin-bottom: 36px;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .hero-badge span {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 48px;
+    letter-spacing: 0.01em;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, #9A7A52 100%);
+    color: var(--dark);
+    padding: 16px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(184,150,106,0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(184,150,106,0.35);
+  }
+  .btn-primary svg { transition: transform 0.3s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+  .hero-note {
+    font-size: 0.8rem; color: rgba(255,255,255,0.35);
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-note::before { content: '✓'; color: var(--gold); font-size: 0.9rem; }
+  .hero-visual {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 42%;
+    overflow: hidden;
+  }
+  .hero-photo {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1A1612 0%, #2D2420 100%);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .hero-photo-placeholder {
+    width: 100%; height: 90%;
+    background: linear-gradient(180deg, rgba(26,22,18,0) 0%, rgba(184,150,106,0.05) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px;
+  }
+  .hero-photo-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(184,150,106,0.1);
+    border: 1px solid rgba(184,150,106,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-photo-icon svg { color: var(--gold); opacity: 0.5; }
+  .hero-photo-text {
+    font-size: 0.75rem; color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-align: center;
+  }
+  .hero-overlay-fade {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 220px;
+    background: linear-gradient(to right, var(--dark), transparent);
+    z-index: 1;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--dark-2);
+    border-top: 1px solid rgba(184,150,106,0.1);
+    border-bottom: 1px solid rgba(184,150,106,0.1);
+    padding: 28px 8%;
+    display: flex; align-items: center; justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    flex: 1; min-width: 160px;
+    text-align: center;
+    padding: 16px 24px;
+    border-right: 1px solid rgba(184,150,106,0.15);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 500;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 400;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 100px 8%; }
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .eyebrow-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .eyebrow-text {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .section-body {
+    font-size: 1rem; font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ── AUTHORITY / TV SECTION ── */
+  .authority {
+    background: var(--dark);
+    position: relative; overflow: hidden;
+  }
+  .authority-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(184,150,106,0.06) 0%, transparent 60%);
+  }
+  .authority-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .authority-left .section-title { color: var(--white); }
+  .authority-left .section-body { color: rgba(255,255,255,0.45); max-width: 460px; }
+  .authority-quote {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-left: 2px solid var(--gold);
+    background: rgba(184,150,106,0.06);
+  }
+  .authority-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-style: italic; font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .authority-quote cite {
+    font-size: 0.78rem; color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    font-style: normal;
+  }
+  .tv-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,150,106,0.2);
+    overflow: hidden;
+  }
+  .tv-card-top {
+    background: linear-gradient(135deg, #1A1612, #2A2018);
+    aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .tv-card-top::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(184,150,106,0.05), transparent);
+  }
+  .tv-play-area {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    position: relative; z-index: 1;
+  }
+  .tv-play-btn {
+    width: 68px; height: 68px; border-radius: 50%;
+    background: rgba(184,150,106,0.15);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: playPulse 2.5s ease infinite;
+  }
+  @keyframes playPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(184,150,106,0.3); }
+    50% { box-shadow: 0 0 0 16px rgba(184,150,106,0); }
+  }
+  .tv-play-btn:hover { background: var(--gold); }
+  .tv-play-btn:hover svg { color: var(--dark); }
+  .tv-play-btn svg { color: var(--gold-light); margin-left: 4px; }
+  .tv-channel {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tv-channel-badge {
+    background: #E8000D;
+    color: white;
+    font-size: 0.75rem; font-weight: 700;
+    padding: 4px 10px;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+  }
+  .tv-channel-text {
+    font-size: 0.78rem; color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+  }
+  .tv-card-bottom {
+    padding: 24px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  .tv-card-label {
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+  .tv-card-label strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 500;
+    color: var(--gold-light);
+    margin-bottom: 2px;
+  }
+  .tv-verified {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(184,150,106,0.1);
+    border: 1px solid rgba(184,150,106,0.2);
+    padding: 8px 14px;
+    white-space: nowrap;
+  }
+  .tv-verified span {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+  }
+
+  /* ── DOR SECTION ── */
+  .pain { background: var(--off-white); }
+  .pain-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; align-items: start;
+  }
+  .pain-left .section-title { color: var(--dark); }
+  .pain-left .section-body { color: var(--text-muted); }
+  .pain-cards {
+    display: flex; flex-direction: column; gap: 16px;
+    margin-top: 10px;
+  }
+  .pain-card {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.07);
+    padding: 24px 28px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .pain-card:hover {
+    border-color: rgba(184,150,106,0.3);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .pain-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pain-icon span { font-size: 1.2rem; }
+  .pain-card h4 {
+    font-size: 1.05rem; font-weight: 500;
+    margin-bottom: 6px; color: var(--dark);
+  }
+  .pain-card p {
+    font-size: 0.88rem; color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 80px; align-items: center;
+  }
+  .about-photo-wrap {
+    position: relative;
+  }
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--gold-pale), #EDE0CF);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px;
+    position: relative; overflow: hidden;
+  }
+  .about-photo::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+    background: linear-gradient(to top, rgba(184,150,106,0.15), transparent);
+  }
+  .about-photo-placeholder-icon {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: rgba(184,150,106,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-photo-placeholder-icon svg { color: var(--gold); opacity: 0.6; }
+  .about-photo-placeholder-text {
+    font-size: 0.75rem; color: rgba(140,110,80,0.5);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .about-accent {
+    position: absolute; bottom: -16px; right: -16px;
+    width: 80px; height: 80px;
+    background: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .about-accent svg { color: var(--gold); }
+  .about-right .section-title { color: var(--dark); }
+  .about-bio {
+    font-size: 1rem; font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .about-credentials {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 36px;
+  }
+  .credential {
+    border-top: 1px solid var(--gold);
+    padding-top: 14px;
+  }
+  .credential h5 {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .credential p {
+    font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;
+  }
+
+  /* ── BENEFITS ── */
+  .benefits { background: var(--dark); }
+  .benefits .section-title { color: var(--white); }
+  .benefits .section-body { color: rgba(255,255,255,0.4); }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin-top: 60px;
+  }
+  .benefit-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,150,106,0.1);
+    padding: 40px 28px;
+    transition: background 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .benefit-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .benefit-card:hover::before { transform: scaleX(1); }
+  .benefit-card:hover { background: rgba(184,150,106,0.06); border-color: rgba(184,150,106,0.25); }
+  .benefit-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300;
+    color: rgba(184,150,106,0.15);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .benefit-card h4 {
+    font-size: 1.15rem; font-weight: 400;
+    color: var(--gold-light); margin-bottom: 12px;
+  }
+  .benefit-card p {
+    font-size: 0.88rem; color: rgba(255,255,255,0.35);
+    line-height: 1.7;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--off-white); }
+  .how .section-title { color: var(--dark); }
+  .how-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 60px;
+    position: relative;
+  }
+  .how-steps::before {
+    content: '';
+    position: absolute; top: 32px; left: 12.5%; right: 12.5%;
+    height: 1px; background: var(--gold); opacity: 0.3;
+    z-index: 0;
+  }
+  .how-step {
+    text-align: center; padding: 0 20px;
+    position: relative; z-index: 1;
+  }
+  .how-step-num {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 500;
+    color: var(--gold);
+    position: relative; z-index: 2;
+    transition: all 0.3s;
+  }
+  .how-step:hover .how-step-num {
+    background: var(--gold);
+    color: var(--dark);
+  }
+  .how-step h4 {
+    font-size: 1.05rem; font-weight: 500;
+    margin-bottom: 10px; color: var(--dark);
+  }
+  .how-step p {
+    font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--white); }
+  .testimonials .section-title { color: var(--dark); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 56px;
+  }
+  .testimonial {
+    border: 1px solid rgba(0,0,0,0.07);
+    padding: 36px 32px;
+    position: relative;
+    transition: box-shadow 0.3s;
+  }
+  .testimonial:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.07); }
+  .testimonial::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute; top: 16px; left: 24px;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-size: 0.95rem; font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    padding-top: 32px;
+    position: relative; z-index: 1;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 14px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    padding-top: 20px;
+  }
+  .testimonial-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--gold);
+  }
+  .testimonial-info h5 {
+    font-size: 0.9rem; font-weight: 500; color: var(--dark);
+    margin-bottom: 2px;
+  }
+  .testimonial-info span {
+    font-size: 0.78rem; color: var(--text-muted);
+  }
+  .stars {
+    color: var(--gold); font-size: 0.8rem;
+    margin-bottom: 8px; letter-spacing: 2px;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--dark);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-final-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(184,150,106,0.1) 0%, transparent 60%);
+  }
+  .cta-final-inner { position: relative; z-index: 2; }
+  .cta-ornament {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    margin: 0 auto 32px;
+  }
+  .cta-final h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .cta-final h2 em { font-style: italic; color: var(--gold-light); }
+  .cta-final p {
+    font-size: 1rem; font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.8;
+  }
+  .cta-buttons {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .btn-cta-main {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: linear-gradient(135deg, var(--gold) 0%, #9A7A52 100%);
+    color: var(--dark);
+    padding: 18px 48px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 40px rgba(184,150,106,0.3);
+  }
+  .btn-cta-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 50px rgba(184,150,106,0.4);
+  }
+  .cta-note {
+    font-size: 0.78rem; color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
+  }
+  .cta-ornament-bottom {
+    width: 1px; height: 60px;
+    background: linear-gradient(to top, transparent, var(--gold));
+    margin: 48px auto 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark-2);
+    padding: 32px 8%;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(184,150,106,0.1);
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--gold-light);
+    letter-spacing: 0.04em;
+  }
+  .footer-logo span { color: rgba(255,255,255,0.4); font-weight: 300; }
+  .footer-text {
+    font-size: 0.78rem; color: rgba(255,255,255,0.2);
+    letter-spacing: 0.05em;
+  }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-size: 0.78rem; color: rgba(255,255,255,0.3);
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+    text-decoration: none;
+    animation: waBounce 2s ease infinite;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 32px rgba(37,211,102,0.45);
+    animation: none;
+  }
+  @keyframes waBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .whatsapp-tooltip {
+    position: absolute; right: 72px; top: 50%;
+    transform: translateY(-50%);
+    background: var(--dark);
+    color: white;
+    padding: 8px 14px;
+    font-size: 0.78rem; font-weight: 400;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+    border-left: 2px solid #25D366;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .authority-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; padding: 80px 5%; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 72px 5%; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; }
+    .about-photo { aspect-ratio: 4/3; }
+    .how-steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .how-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 0; }
+    .stat-item { min-width: 50%; border-right: none; border-bottom: 1px solid rgba(184,150,106,0.15); }
+    nav .nav-cta { display: none; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2.1rem; }
+    .how-steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dra. Marília <span>Keldha</span></div>
+  <a href="#agendar" class="nav-cta">Agendar Consulta</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+    </div>
+<h1>Atendimento nutricional<br>com foco em <em>resultados reais</em></h1>
+    <p class="hero-sub">Transforme sua saúde com acompanhamento profissional, baseado em ciência e experiência real — sem dietas genéricas, sem promessas vazias.</p>
+    <div class="hero-actions">
+      <a href="#agendar" class="btn-primary">
+        Agendar minha consulta
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <span class="hero-note">Vagas limitadas por mês</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-photo">
+      <div class="hero-photo-placeholder">
+        <div class="hero-photo-icon">
+          <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-1a6 6 0 0112 0v1"/></svg>
+        </div>
+        <div class="hero-photo-text">Foto da profissional<br>inserir aqui</div>
+      </div>
+    </div>
+    <div class="hero-overlay-fade"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-number">500+</div>
+    <div class="stat-label">Pacientes atendidos</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-number">10+</div>
+    <div class="stat-label">Anos de experiência</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-number">Band</div>
+    <div class="stat-label">Entrevista na TV</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-number">98%</div>
+    <div class="stat-label">Pacientes satisfeitos</div>
+  </div>
+</div>
+
+<!-- AUTHORITY -->
+<section class="authority">
+  <div class="authority-bg"></div>
+  <div class="authority-inner">
+    <div class="authority-left reveal">
+      <div class="section-eyebrow">
+        <div class="eyebrow-line"></div>
+        <div class="eyebrow-text">Autoridade reconhecida</div>
+      </div>
+      <h2 class="section-title" style="color:var(--white)">Quem a mídia<br><em style="font-style:italic;color:var(--gold-light)">convida para falar</em><br>sobre saúde</h2>
+      <p class="section-body">A Dra. Marília Keldha já foi convidada para falar sobre saúde e nutrição na Band TV, consolidando sua posição como referência na área. Quando os veículos de comunicação precisam de uma especialista confiável, o nome dela é chamado.</p>
+      <div class="authority-quote">
+        <p>"Nutrição não é restrição — é o caminho mais inteligente para uma vida com mais energia, saúde e qualidade."</p>
+        <cite>— Dra. Marília Keldha, nutricionista</cite>
+      </div>
+    </div>
+    <div class="tv-card reveal reveal-delay-2">
+      <div class="tv-card-top">
+        <div class="tv-play-area">
+          <button class="tv-play-btn" onclick="this.style.pointerEvents='none'" aria-label="Assistir entrevista">
+            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="tv-channel">
+            <div class="tv-channel-badge">Band</div>
+            <span class="tv-channel-text">Entrevista exclusiva</span>
+          </div>
+        </div>
+      </div>
+      <div class="tv-card-bottom">
+        <div class="tv-card-label">
+          <strong>Dra. Marília Keldha</strong>
+          Especialista convidada · Nutrição e saúde
+        </div>
+        <div class="tv-verified">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Verificado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOR -->
+<section class="pain">
+  <div class="pain-grid">
+    <div class="pain-left reveal">
+      <div class="section-eyebrow">
+        <div class="eyebrow-line"></div>
+        <div class="eyebrow-text">Você se identifica?</div>
+      </div>
+      <h2 class="section-title">Tanta informação,<br><em style="font-style:italic;color:var(--gold)">mas nenhum resultado</em></h2>
+      <p class="section-body">Você não está sozinho. A maioria das pessoas que tentam cuidar da alimentação sozinhas enfrenta exatamente esses desafios — e não é falta de força de vontade.</p>
+    </div>
+    <div class="pain-cards">
+      <div class="pain-card reveal reveal-delay-1">
+        <div class="pain-icon"><span>🔄</span></div>
+        <div>
+          <h4>Já tentou de tudo, mas nada dura</h4>
+          <p>Começa bem, perde peso, mas em poucos meses tudo volta. O ciclo se repete e a frustração aumenta.</p>
+        </div>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <div class="pain-icon"><span>😵</span></div>
+        <div>
+          <h4>Perdido em meio a tantas dietas</h4>
+          <p>Low carb, jejum, vegano, cetogênica... Cada especialista diz uma coisa diferente. Você não sabe em quem confiar.</p>
+        </div>
+      </div>
+      <div class="pain-card reveal reveal-delay-3">
+        <div class="pain-icon"><span>⚡</span></div>
+        <div>
+          <h4>Cansaço, inchaço e falta de energia</h4>
+          <p>Sintomas que parecem normais, mas que uma alimentação adequada poderia resolver. Seu corpo está pedindo ajuda.</p>
+        </div>
+      </div>
+      <div class="pain-card reveal reveal-delay-4">
+        <div class="pain-icon"><span>🏥</span></div>
+        <div>
+          <h4>Exames alterados preocupam</h4>
+          <p>Colesterol, glicemia, tireoide — quando os números não estão bons, a alimentação é o primeiro lugar a cuidar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <div class="about-photo-wrap reveal">
+      <div class="about-photo">
+        <div class="about-photo-placeholder-icon">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-1a6 6 0 0112 0v1"/></svg>
+        </div>
+        <div class="about-photo-placeholder-text">Foto da Dra. Marília<br>inserir aqui</div>
+      </div>
+      <div class="about-accent">
+        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+      </div>
+    </div>
+    <div class="about-right reveal reveal-delay-1">
+      <div class="section-eyebrow">
+        <div class="eyebrow-line"></div>
+        <div class="eyebrow-text">Sobre a especialista</div>
+      </div>
+      <h2 class="section-title">Dra. Marília<br>Keldha</h2>
+      <p class="about-bio">Nutricionista com mais de uma década de experiência clínica, a Dra. Marília Keldha construiu sua trajetória dedicando-se ao que realmente importa: transformar a saúde das pessoas através de uma abordagem científica, humanizada e altamente personalizada.<br><br>Reconhecida como referência em sua área, foi convidada pela Band TV para compartilhar seu conhecimento com o grande público — um reflexo da confiança e credibilidade que conquistou ao longo de sua carreira.</p>
+      <div class="about-credentials">
+        <div class="credential">
+          <h5>Formação</h5>
+          <p>Graduação em Nutrição com pós-graduação em Nutrição Clínica e Esportiva</p>
+        </div>
+        <div class="credential">
+          <h5>Especialidade</h5>
+          <p>Emagrecimento, saúde hormonal, performance e bem-estar</p>
+        </div>
+        <div class="credential">
+          <h5>Atuação</h5>
+          <p>Atendimento presencial e online para todo o Brasil</p>
+        </div>
+        <div class="credential">
+          <h5>Reconhecimento</h5>
+          <p>Especialista convidada Band TV, palestrante e referência na mídia</p>
+        </div>
+      </div>
+      <a href="#agendar" class="btn-primary">Agendar com a Dra. Marília</a>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="section-eyebrow reveal">
+    <div class="eyebrow-line"></div>
+    <div class="eyebrow-text">Por que escolher</div>
+  </div>
+  <h2 class="section-title reveal">O que muda com o<br><em style="font-style:italic;color:var(--gold-light)">acompanhamento certo</em></h2>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <div class="benefit-num">01</div>
+      <h4>Plano 100% personalizado</h4>
+      <p>Cada pessoa é única. Seu plano alimentar é construído para a sua rotina, preferências, metabolismo e objetivos específicos.</p>
+    </div>
+    <div class="benefit-card reveal reveal-delay-1">
+      <div class="benefit-num">02</div>
+      <h4>Baseado em evidências científicas</h4>
+      <p>Sem modismos ou dietas da moda. Cada estratégia tem respaldo científico e é adaptada à sua realidade.</p>
+    </div>
+    <div class="benefit-card reveal reveal-delay-2">
+      <div class="benefit-num">03</div>
+      <h4>Resultados sustentáveis</h4>
+      <p>O objetivo não é apenas emagrecer — é criar hábitos que durem para toda a vida, sem efeito sanfona.</p>
+    </div>
+    <div class="benefit-card reveal reveal-delay-3">
+      <div class="benefit-num">04</div>
+      <h4>Acompanhamento próximo</h4>
+      <p>Você nunca está sozinho. Com suporte contínuo, as dúvidas são resolvidas e os ajustes são feitos no tempo certo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div style="text-align:center">
+    <div class="section-eyebrow reveal" style="justify-content:center">
+      <div class="eyebrow-line"></div>
+      <div class="eyebrow-text">Processo</div>
+      <div class="eyebrow-line"></div>
+    </div>
+    <h2 class="section-title reveal">Como funciona o<br><em style="font-style:italic;color:var(--gold)">acompanhamento</em></h2>
+  </div>
+  <div class="how-steps">
+    <div class="how-step reveal">
+      <div class="how-step-num">1</div>
+      <h4>Contato inicial</h4>
+      <p>Você entra em contato pelo WhatsApp ou formulário. Respondemos rapidamente para entender sua situação.</p>
+    </div>
+    <div class="how-step reveal reveal-delay-1">
+      <div class="how-step-num">2</div>
+      <h4>Avaliação completa</h4>
+      <p>Consulta detalhada com análise dos seus exames, histórico alimentar, rotina e objetivos de saúde.</p>
+    </div>
+    <div class="how-step reveal reveal-delay-2">
+      <div class="how-step-num">3</div>
+      <h4>Plano personalizado</h4>
+      <p>Elaboração do seu plano alimentar individualizado, com estratégias práticas e adaptadas ao seu dia a dia.</p>
+    </div>
+    <div class="how-step reveal reveal-delay-3">
+      <div class="how-step-num">4</div>
+      <h4>Acompanhamento</h4>
+      <p>Retornos regulares para avaliar progresso, ajustar o plano e garantir que você mantenha os resultados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div style="text-align:center; margin-bottom:0">
+    <div class="section-eyebrow reveal" style="justify-content:center">
+      <div class="eyebrow-line"></div>
+      <div class="eyebrow-text">Depoimentos</div>
+      <div class="eyebrow-line"></div>
+    </div>
+    <h2 class="section-title reveal">O que dizem os<br><em style="font-style:italic;color:var(--gold)">pacientes</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Depois de anos tentando emagrecer sozinha e sem sucesso, encontrei na Dra. Marília uma profissional que realmente entendeu minha situação. Em 3 meses, perdi 8kg e me sinto muito mais disposta. O diferencial é a atenção que ela dá a cada detalhe.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">A</div>
+        <div class="testimonial-info">
+          <h5>Ana Carolina S.</h5>
+          <span>Paciente há 6 meses · Emagrecimento</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-delay-1">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Quando vi a Dra. Marília sendo entrevistada na Band, pensei: essa é a profissional que eu preciso. Marcou muito a seriedade com que ela fala sobre nutrição. O atendimento confirmou tudo isso — técnico, humano e muito eficaz.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">R</div>
+        <div class="testimonial-info">
+          <h5>Roberto M.</h5>
+          <span>Paciente há 4 meses · Saúde metabólica</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Meus exames estavam alterados há dois anos. Em 5 meses de acompanhamento, colesterol e triglicerídeos voltaram ao normal. O plano foi pensado para a minha realidade e nunca me senti restrita ou sem opções.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">F</div>
+        <div class="testimonial-info">
+          <h5>Fernanda L.</h5>
+          <span>Paciente há 5 meses · Colesterol e saúde</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="agendar">
+  <div class="cta-final-bg"></div>
+  <div class="cta-final-inner reveal">
+    <div class="cta-ornament"></div>
+    <h2>Agende sua consulta com<br>uma profissional <em>reconhecida</em></h2>
+    <p>Dê o primeiro passo rumo a uma saúde de verdade. Vagas limitadas para garantir a qualidade do atendimento.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/5500000000000?text=Olá%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Marília%20Keldha" class="btn-cta-main" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.12 1.523 5.858L.057 23.61a.5.5 0 0 0 .61.61l5.753-1.466A11.948 11.948 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.5-5.31-1.374l-.38-.22-3.942 1.005.986-3.844-.24-.385A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Agendar via WhatsApp
+      </a>
+      <span class="cta-note">Atendimento presencial e online · Resposta em até 24h</span>
+    </div>
+    <div class="cta-ornament-bottom"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dra. Marília <span>Keldha</span></div>
+  <div class="footer-text">© 2026 · Todos os direitos reservados</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Política de Privacidade</a>
+    <a href="https://wa.me/5500000000000" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5500000000000?text=Olá%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Marília%20Keldha" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Fale no WhatsApp">
+  <div class="whatsapp-tooltip">Fale agora pelo WhatsApp</div>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.12 1.523 5.858L.057 23.61a.5.5 0 0 0 .61.61l5.753-1.466A11.948 11.948 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.93 0-3.74-.5-5.31-1.374l-.38-.22-3.942 1.005.986-3.844-.24-.385A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav compact on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 60) {
+    nav.style.padding = '12px 5%';
+  } else {
+    nav.style.padding = '20px 5%';
+  }
+});
+
+// Smooth scroll for anchors
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
